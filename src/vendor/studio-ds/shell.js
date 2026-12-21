@@ -13,12 +13,12 @@ export const STUDIO_LANG_KEY = 'actsone_studio_lang';
 export const STUDIO_URLS_KEY = 'actsone_studio_hub_urls';
 
 export const DEFAULT_APPS = [
-  { id: 'hub', label: '~/', name: 'Production Hub', skin: 'neutral', url: '/', status: 'live' },
-  { id: 'kv', label: 'kv', name: 'KV Archive', skin: 'hince', url: 'https://marketingactsonevn-dot.github.io/KV-Guideline-Hub/', status: 'live' },
-  { id: 'bcpp-handbook', label: 'handbook', name: 'Actsone Production Handbook', skin: 'bcpp', url: 'https://marketingactsonevn-dot.github.io/actsone-production-handbook/', status: 'live' },
-  { id: 'bcpp-studio', label: 'studio', name: 'Brand Image Studio', skin: 'bcpp', url: 'https://marketingactsonevn-dot.github.io/bcpp-brand-day/', status: 'live' },
-  { id: 'sop', label: 'sop', name: 'Team SOP', skin: 'neutral', url: 'https://marketingactsonevn-dot.github.io/sop/', status: 'live' },
-  { id: '3d', label: '3d', name: '3D Library', skin: 'neutral', url: 'https://marketingactsonevn-dot.github.io/3d-library/', status: 'live' },
+  { id: 'hub', label: '~/', name: 'Production Hub', skin: 'neutral', url: 'https://actsonevnteam.github.io/marketingactsonevn-dot.github.io/', status: 'live' },
+  { id: 'kv', label: 'kv', name: 'KV Archive', skin: 'hince', url: 'https://actsonevnteam.github.io/KV-Guideline-Hub/', status: 'live' },
+  { id: 'bcpp-handbook', label: 'handbook', name: 'Actsone Production Handbook', skin: 'bcpp', url: 'https://actsonevnteam.github.io/actsone-production-handbook/', status: 'live' },
+  { id: 'bcpp-studio', label: 'studio', name: 'Brand Image Studio', skin: 'bcpp', url: 'https://actsonevnteam.github.io/bcpp-brand-day/', status: 'live' },
+  { id: 'sop', label: 'sop', name: 'Team SOP', skin: 'neutral', url: 'https://actsonevnteam.github.io/sop/', status: 'live' },
+  { id: '3d', label: '3d', name: '3D Library', skin: 'neutral', url: 'https://actsonevnteam.github.io/3d-library/', status: 'live' },
 ];
 
 /**
@@ -26,8 +26,12 @@ export const DEFAULT_APPS = [
  * switcher after a Hub deploy only. Cached per origin so the next page renders the full list at once.
  */
 export const STUDIO_APPS_KEY = 'actsone_studio_apps';
-export const STUDIO_REGISTRY_PATH = '/studio-registry.json';
-const PAGES_ORIGIN = 'https://marketingactsonevn-dot.github.io';
+const PAGES_ORIGIN = 'https://actsonevnteam.github.io';
+// Hub advertises the actual build base. Sibling apps on Pages use the Hub project path.
+const hubPath = '/marketingactsonevn-dot.github.io/';
+export const STUDIO_REGISTRY_PATH = (typeof document !== 'undefined' &&
+  document.querySelector('link[rel="alternate"][title="Studio Suite Registry"]')?.getAttribute('href')) ||
+  ((typeof location !== 'undefined' && location.origin === PAGES_ORIGIN ? hubPath : '/') + 'studio-registry.json');
 let registryApps = null;
 let registryLoad = null;
 
@@ -115,6 +119,11 @@ export function getStudioApps(options = {}) {
 
   return base.map((app) => {
     let url = app.url;
+    if (typeof location !== 'undefined' && location.origin === PAGES_ORIGIN) {
+      // Discard obsolete URLs cached before the organization transfer.
+      if (url.startsWith('https://marketingactsonevn-dot.github.io/') || (app.id === 'hub' && url === '/'))
+        url = DEFAULT_APPS.find((entry) => entry.id === app.id)?.url || url;
+    }
     if (storedMap && typeof storedMap[app.id] === 'string' && storedMap[app.id]) url = storedMap[app.id];
     if (globalMap && typeof globalMap[app.id] === 'string' && globalMap[app.id]) url = globalMap[app.id];
     if (urlOverrides && typeof urlOverrides[app.id] === 'string' && urlOverrides[app.id]) url = urlOverrides[app.id];

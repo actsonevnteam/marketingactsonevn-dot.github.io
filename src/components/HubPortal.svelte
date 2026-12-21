@@ -31,7 +31,7 @@
           promptPh: 'filter apps: hince, handbook, studio, sop, 3d…',
           openBtn: 'open app',
           aiKicker: 'AI AGENT ROOT ROUTER // ZERO-JS MACHINE ENDPOINTS',
-          aiDesc: 'AI agents read /studio-registry.json or /llms.txt at the root origin to discover every connected workspace and its isolated data schema.',
+          aiDesc: 'AI agents read /studio-registry.json or /llms.txt in the Hub to discover every connected workspace and its isolated data schema.',
         }
       : hub.lang === 'ko'
         ? {
@@ -41,7 +41,7 @@
             promptPh: '앱 검색: hince, handbook, studio, sop, 3d…',
             openBtn: '앱 열기',
             aiKicker: 'AI 에이전트 루트 라우터 // ZERO-JS 머신 엔드포인트',
-            aiDesc: 'AI 에이전트는 루트의 /studio-registry.json 또는 /llms.txt를 읽어 연결된 모든 워크스페이스로 정확히 라우팅합니다.',
+            aiDesc: 'AI 에이전트는 Hub의 /studio-registry.json 또는 /llms.txt를 읽어 연결된 모든 워크스페이스로 정확히 라우팅합니다.',
           }
         : {
             kicker: 'ACTSONE // PRODUCTION TEAM · PRODUCTION & DESIGN',
@@ -50,7 +50,7 @@
             promptPh: 'lọc nhanh: hince, bbia, handbook, studio, sop, 3d…',
             openBtn: 'mở app',
             aiKicker: 'GIAO THỨC AI AGENT // ĐIỂM TRUY CẬP ZERO-JS TẬP TRUNG',
-            aiDesc: 'AI Agent đọc /studio-registry.json hoặc /llms.txt ngay tại root để điều hướng đúng sang từng app và cây dữ liệu riêng của từng thương hiệu.',
+            aiDesc: 'AI Agent đọc /studio-registry.json hoặc /llms.txt trong Hub để điều hướng đúng sang từng app và cây dữ liệu riêng của từng thương hiệu.',
           }
   );
 </script>
@@ -144,11 +144,11 @@
         </div>
 
         <div class="hub-curl">
-          <span>$ curl /studio-registry.json</span>
+          <span>$ curl ./studio-registry.json</span>
           <button
             type="button"
             class="hub-curl-btn"
-            onclick={() => hub.copy('curl -s https://marketingactsonevn-dot.github.io/studio-registry.json', 'Copied curl /studio-registry.json')}
+            onclick={() => hub.copy('curl -s ' + location.origin + import.meta.env.BASE_URL + 'studio-registry.json', 'Copied curl /studio-registry.json')}
           >
             COPY
           </button>
@@ -215,19 +215,19 @@
       <div class="ds-kicker">{copy.aiKicker}</div>
       <p class="hub-ai-desc">{copy.aiDesc}</p>
       <div class="hub-ep-grid">
-        <a class="hub-ep" href="/studio-registry.json" target="_blank" rel="noopener">
+        <a class="hub-ep" href={import.meta.env.BASE_URL + "studio-registry.json"} target="_blank" rel="noopener">
           <span class="hub-ep-path">/studio-registry.json</span>
           <span class="hub-ep-desc">Live suite registry: every app reads its switcher list from here</span>
         </a>
-        <a class="hub-ep" href="/llms.txt" target="_blank" rel="noopener">
+        <a class="hub-ep" href={import.meta.env.BASE_URL + "llms.txt"} target="_blank" rel="noopener">
           <span class="hub-ep-path">/llms.txt</span>
           <span class="hub-ep-desc">Root llmstxt.org directory routing AI agents to each sub-app</span>
         </a>
-        <a class="hub-ep" href="https://marketingactsonevn-dot.github.io/KV-Guideline-Hub/brands.json" target="_blank" rel="noopener">
+        <a class="hub-ep" href="/KV-Guideline-Hub/brands.json" target="_blank" rel="noopener">
           <span class="hub-ep-path">/KV-Guideline-Hub/brands.json</span>
           <span class="hub-ep-desc">hince &amp; BBIA isolated brand guideline registry</span>
         </a>
-        <a class="hub-ep" href="https://marketingactsonevn-dot.github.io/bcpp-brand-day/developer/">
+        <a class="hub-ep" href="/bcpp-brand-day/developer/">
           <span class="hub-ep-path">/bcpp-brand-day/developer/</span>
           <span class="hub-ep-desc">BCPP Brand Image Studio developer &amp; MCP server kit</span>
         </a>

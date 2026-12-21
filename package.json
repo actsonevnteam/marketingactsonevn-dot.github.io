@@ -7,6 +7,8 @@
     "dev": "astro dev --host 127.0.0.1 --port 4300",
     "check": "astro check",
     "build": "astro build",
+    "build:pages": "HUB_TARGET=pages astro build",
+    "verify:pages": "HUB_TARGET=pages node scripts/verify-hub.mjs",
     "preview": "astro preview --host 127.0.0.1 --port 4300",
     "verify": "node scripts/verify-hub.mjs"
   },

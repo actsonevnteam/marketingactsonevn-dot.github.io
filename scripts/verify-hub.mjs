@@ -10,10 +10,12 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 
-const DIST_DIR = path.resolve(process.cwd(), 'dist');
+const pages = process.env.HUB_TARGET === 'pages';
+const prefix = process.env.HUB_BASE_PATH || (pages ? '/marketingactsonevn-dot.github.io/' : '/');
+const DIST_DIR = path.resolve(process.cwd(), pages ? 'dist-pages' : 'dist');
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PORT = Number(process.env.VERIFY_PORT || 4399);
-const BASE = `http://127.0.0.1:${PORT}`;
+const BASE = `http://127.0.0.1:${PORT}${prefix.slice(0, -1)}`;
 
 let fails = 0;
 function check(ok, msg) {
@@ -33,8 +35,12 @@ const MIME = {
 };
 
 const server = http.createServer((req, res) => {
-  const clean = decodeURIComponent((req.url || '/').split('?')[0]).replace(/^\/+/, '');
-  let fp = path.join(DIST_DIR, clean || 'index.html');
+  const pathname = decodeURIComponent((req.url || '/').split('?')[0]);
+  const fpRoot = path.resolve(DIST_DIR);
+  let fp = path.resolve(fpRoot, pathname.slice(prefix.length) || 'index.html');
+  if (!pathname.startsWith(prefix) || !fp.startsWith(fpRoot + path.sep)) {
+    res.writeHead(404).end(); return;
+  }
   if (fs.existsSync(fp) && fs.statSync(fp).isDirectory()) fp = path.join(fp, 'index.html');
   if (!fs.existsSync(fp)) { res.statusCode = 404; res.end('404'); return; }
   res.setHeader('Content-Type', MIME[path.extname(fp).toLowerCase()] || 'application/octet-stream');
@@ -127,6 +133,21 @@ const shell = await ev(`(() => {
 check(shell.tbH === 56 && shell.sbH === 28 && shell.skin === 'neutral', `Shell geometry & neutral skin exact (${shell.tbH}/${shell.sbH}px, skin=${shell.skin})`);
 check(shell.apps.join('|') === '~/|kv|handbook|studio|sop|3d' && shell.cards === 5, `6-app switcher & 5 module cards rendered`);
 
+const nav = await ev(`({
+  home: document.querySelector('.hub-mark').pathname,
+  links: Array.from(document.querySelectorAll('a[href]'), a => a.href),
+  loaded: performance.getEntriesByType('resource').map(r => r.name),
+  modules: Array.from(document.querySelectorAll('.hub-card-cta'), a => a.pathname)
+})`);
+check(nav.home === prefix, 'Home returns to Hub under the correct base');
+check(nav.loaded.includes(BASE + '/studio-registry.json'), 'App registry loaded from Hub');
+check(nav.loaded.some(x => x.startsWith(BASE + '/_astro/') && x.endsWith('.css')), 'CSS loaded under Hub base');
+check(nav.modules.join('|') === '/KV-Guideline-Hub/|/actsone-production-handbook/|/bcpp-brand-day/|/sop/|/3d-library/', 'Five sibling project routes');
+check(!nav.links.some(x => new URL(x).hostname === 'marketingactsonevn-dot.github.io'), 'No links to the previous host');
+await ev(`document.querySelector('.hub-page input').focus(); document.querySelector('.hub-page input').value='3d'; document.querySelector('.hub-page input').dispatchEvent(new Event('input', {bubbles:true}))`);
+check(await ev(`document.querySelectorAll('.hub-card').length === 1`), 'Search filters cards after hydration');
+await goto('/', 350);
+
 // Theme + lang sync writes canonical STUDIO.DS keys
 await ev(`document.getElementById('theme-toggle').click()`);
 await ev(`document.getElementById('lang-trigger').click()`);
@@ -155,5 +176,6 @@ server.close();
 await new Promise(r => setTimeout(r, 250));
 try { fs.rmSync(ud, { recursive: true, force: true }); } catch {}
 
+if (fails) console.error(jsErrs, netErrs);
 console.log(`\n=== SUMMARY: ${fails === 0 ? 'ALL CHECKS PASSED' : `${fails} FAILURE(S)`} ===`);
 process.exit(fails === 0 ? 0 : 1);

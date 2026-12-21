@@ -27,8 +27,8 @@
       "skin": "neutral",
       "stack": "Astro 7 + Svelte 5 + actsone.production v1.0",
       "status": "live",
-      "url": "https://marketingactsonevn-dot.github.io/",
-      "ai_entrypoint": "https://marketingactsonevn-dot.github.io/studio-registry.json",
+      "url": "https://actsonevnteam.github.io/marketingactsonevn-dot.github.io/",
+      "ai_entrypoint": "https://actsonevnteam.github.io/marketingactsonevn-dot.github.io/studio-registry.json",
       "visibility": "public"
     },
     {
@@ -39,8 +39,8 @@
       "skin": "brand-dynamic (neutral | hince | bbia)",
       "stack": "Astro 7 + Svelte 5 + actsone.production v1.0",
       "status": "live-ds-aligned",
-      "url": "https://marketingactsonevn-dot.github.io/KV-Guideline-Hub/",
-      "ai_entrypoint": "https://marketingactsonevn-dot.github.io/KV-Guideline-Hub/brands.json",
+      "url": "https://actsonevnteam.github.io/KV-Guideline-Hub/",
+      "ai_entrypoint": "https://actsonevnteam.github.io/KV-Guideline-Hub/brands.json",
       "visibility": "public"
     },
     {
@@ -51,7 +51,7 @@
       "skin": "bcpp",
       "stack": "Static HTML + actsone.production v1.0",
       "status": "live-ds-aligned",
-      "url": "https://marketingactsonevn-dot.github.io/actsone-production-handbook/",
+      "url": "https://actsonevnteam.github.io/actsone-production-handbook/",
       "visibility": "public"
     },
     {
@@ -62,7 +62,7 @@
       "skin": "bcpp",
       "stack": "React 19 + Vite + actsone.production v1.0",
       "status": "live-ds-aligned",
-      "url": "https://marketingactsonevn-dot.github.io/bcpp-brand-day/",
+      "url": "https://actsonevnteam.github.io/bcpp-brand-day/",
       "visibility": "public"
     },
     {
@@ -73,7 +73,7 @@
       "skin": "neutral",
       "stack": "Astro 7 + Svelte 5 + actsone.production v1.0",
       "status": "live-framework",
-      "url": "https://marketingactsonevn-dot.github.io/sop/",
+      "url": "https://actsonevnteam.github.io/sop/",
       "visibility": "public"
     },
     {
@@ -84,8 +84,8 @@
       "skin": "neutral",
       "stack": "Astro 7 + Svelte 5 + three.js + actsone.production v1.0",
       "status": "live",
-      "url": "https://marketingactsonevn-dot.github.io/3d-library/",
-      "ai_entrypoint": "https://marketingactsonevn-dot.github.io/3d-library/library/catalog.json",
+      "url": "https://actsonevnteam.github.io/3d-library/",
+      "ai_entrypoint": "https://actsonevnteam.github.io/3d-library/library/catalog.json",
       "visibility": "public"
     }
   ]

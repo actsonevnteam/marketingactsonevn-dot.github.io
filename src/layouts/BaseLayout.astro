@@ -28,8 +28,8 @@ const favicon =
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" href={favicon} />
-    <link rel="alternate" type="application/json" title="Studio Suite Registry" href="/studio-registry.json" />
-    <link rel="alternate" type="text/plain" title="Studio Suite LLMs Index" href="/llms.txt" />
+    <link rel="alternate" type="application/json" title="Studio Suite Registry" href={import.meta.env.BASE_URL + "studio-registry.json"} />
+    <link rel="alternate" type="text/plain" title="Studio Suite LLMs Index" href={import.meta.env.BASE_URL + "llms.txt"} />
     <script is:inline>
       try {
         var t = localStorage.getItem('actsone_studio_theme') || localStorage.getItem('kv_archive_theme');

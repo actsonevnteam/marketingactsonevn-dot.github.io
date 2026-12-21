@@ -31,8 +31,8 @@
     void appsRev;
     return getStudioApps({
       activeId: activeApp,
-      homeUrl: activeApp === 'sop' ? '/sop/' : '/',
-      hubUrl: '/',
+      homeUrl: activeApp === 'sop' ? '/sop/' : import.meta.env.BASE_URL,
+      hubUrl: import.meta.env.BASE_URL,
     });
   });
 
@@ -190,7 +190,7 @@
       {/each}
     </nav>
 
-    <a class="hub-mark ds-hide-xs" href="/" aria-label="Actsone Production Hub Home" title="Actsone Production Hub">
+    <a class="hub-mark ds-hide-xs" href={import.meta.env.BASE_URL} aria-label="Actsone Production Hub Home" title="Actsone Production Hub">
       <span class="hub-mark-dot" aria-hidden="true"></span>
       <span>PRODUCTION.HUB</span>
     </a>
@@ -210,7 +210,7 @@
   </div>
 
   <div class="ds-tb-right">
-    <a class="hub-tb-link ds-hide-sm" class:is-active={activeApp === 'hub'} href="/">/hub</a>
+    <a class="hub-tb-link ds-hide-sm" class:is-active={activeApp === 'hub'} href={import.meta.env.BASE_URL}>/hub</a>
     <a class="hub-tb-link ds-hide-sm" class:is-active={activeApp === 'sop'} href="/sop/">/sop</a>
     <span class="hub-tb-sep ds-hide-sm" aria-hidden="true"></span>
 
